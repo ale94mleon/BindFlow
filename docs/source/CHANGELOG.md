@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [unreleased]
+
+### Added
+
+- Tests in `test_flow_builder.py` that check that `toff_prefix` reaches `snake_conf.json`. They build the global configuration by hand in `_minimal_global_config`, so a parameter that {py:func}`bindflow.orchestration.flow_builder.approach_flow` starts reading from `global_config` must be added there too, or these tests fail with a `KeyError` unrelated to TOFF.
+
+### Fixed
+
+- The `toff_prefix` given to {py:func}`bindflow.runners.calculate` was not written to `snake_conf.json`, so building the ligand systems ignored it and looked for the TOFF environment as if none had been given.
+
 ## [0.18.1] - 2026.11.25
 
 No changes to how BindFlow behaves: this release adds a test suite that runs without GROMACS.
