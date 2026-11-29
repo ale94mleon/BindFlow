@@ -8,6 +8,11 @@ from bindflow.utils import toff_env
 
 
 def _minimal_global_config(tmp_path, toff_prefix=None):
+    """Hand-built copy of the global_config that runners.calculate passes to approach_flow.
+
+    Warning: update it when global_config gains a parameter that approach_flow reads, or the tests
+    below fail with a KeyError that has nothing to do with toff_prefix.
+    """
     protein = tmp_path / "protein.pdb"
     ligand = tmp_path / "lig1.sdf"
     protein.write_text("END\n")
@@ -51,13 +56,13 @@ def _minimal_global_config(tmp_path, toff_prefix=None):
 
 
 def test_approach_flow_writes_toff_prefix_to_snake_conf(tmp_path):
-    custom_prefix = tmp_path / "custom-toff"
+    custom_prefix = str(tmp_path / "custom-toff")
     config, out_dir = _minimal_global_config(tmp_path, toff_prefix=custom_prefix)
 
     approach_flow(config, submit=False)
 
     snake_conf = json.loads((out_dir / "snake_conf.json").read_text())
-    assert snake_conf["toff_prefix"] == str(custom_prefix)
+    assert snake_conf["toff_prefix"] == custom_prefix
 
 
 def test_approach_flow_defaults_toff_prefix_to_none_when_absent(tmp_path):
